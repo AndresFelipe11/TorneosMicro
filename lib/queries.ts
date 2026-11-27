@@ -109,6 +109,7 @@ export function standingsFor(tournament: TournamentDetail) {
       name: team.name,
       groupName: team.group?.name ?? null,
       bonusGoals: team.bonusGoals ?? 0,
+      bonusWins: team.bonusWins ?? 0,
     }));
 
   const played = closedMatchesOf(tournament);

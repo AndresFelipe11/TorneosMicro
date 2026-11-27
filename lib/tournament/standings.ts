@@ -14,6 +14,7 @@ export type TeamRef = {
   name: string;
   groupName?: string | null;
   bonusGoals?: number;
+  bonusWins?: number;
 };
 
 function emptyRow(team: TeamRef): StandingRow {
@@ -76,12 +77,19 @@ export function computeStandings(teams: TeamRef[], matches: PlayedMatch[]): Stan
   }
 
   for (const team of teams) {
-    const bonus = team.bonusGoals ?? 0;
-    if (bonus <= 0) continue;
     const row = table.get(team.id);
     if (!row) continue;
-    row.gf += bonus;
-    row.gd = row.gf - row.ga;
+    const bonusGoals = team.bonusGoals ?? 0;
+    if (bonusGoals > 0) {
+      row.gf += bonusGoals;
+      row.gd = row.gf - row.ga;
+    }
+    const bonusWins = team.bonusWins ?? 0;
+    if (bonusWins > 0) {
+      row.played += bonusWins;
+      row.won += bonusWins;
+      row.points += bonusWins * 3;
+    }
   }
 
   const rows = [...table.values()];

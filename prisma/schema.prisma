@@ -178,6 +178,8 @@ model Team {
   whatsapp     String?
   /// Goles a favor acreditados sin partido (p. ej. rivales retirados)
   bonusGoals   Int        @default(0)
+  /// Victorias acreditadas sin partido (3 pts c/u; no afectan a otros equipos)
+  bonusWins    Int        @default(0)
   players      Player[]
   captain      User?
   homeMatches  Match[]    @relation("HomeTeam")
