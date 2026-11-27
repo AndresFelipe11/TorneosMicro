@@ -180,6 +180,8 @@ model Team {
   bonusGoals   Int        @default(0)
   /// Victorias acreditadas sin partido (3 pts c/u; no afectan a otros equipos)
   bonusWins    Int        @default(0)
+  /// Ajuste de derrotas (puede ser negativo para restar PP/PJ)
+  bonusLost    Int        @default(0)
   players      Player[]
   captain      User?
   homeMatches  Match[]    @relation("HomeTeam")
