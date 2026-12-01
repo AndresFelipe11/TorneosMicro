@@ -102,15 +102,16 @@ export function playedMatchesOf(tournament: TournamentDetail) {
 }
 
 export function standingsFor(tournament: TournamentDetail) {
+  const withBonuses = tournament.format !== "GROUPS";
   const teams = tournament.teams
     .filter((team) => !isCreditGoalsTeam(team))
     .map((team) => ({
       id: team.id,
       name: team.name,
       groupName: team.group?.name ?? null,
-      bonusGoals: team.bonusGoals ?? 0,
-      bonusWins: team.bonusWins ?? 0,
-      bonusLost: team.bonusLost ?? 0,
+      bonusGoals: withBonuses ? team.bonusGoals ?? 0 : 0,
+      bonusWins: withBonuses ? team.bonusWins ?? 0 : 0,
+      bonusLost: withBonuses ? team.bonusLost ?? 0 : 0,
     }));
 
   const played = closedMatchesOf(tournament);
