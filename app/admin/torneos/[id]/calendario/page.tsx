@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getTournament } from "@/lib/queries";
 import { requireTournamentManagePage } from "@/lib/authz";
 import { toBogotaDateString } from "@/lib/tournament/dates";
-import { isClosedMatch } from "@/lib/tournament/match";
+import { isClosedMatch, sortMatchesForCalendar } from "@/lib/tournament/match";
 import { TournamentTabs } from "@/components/TournamentTabs";
 import { MatchList } from "@/components/MatchList";
 import { ExportJornadaImageButton } from "@/components/ExportJornadaImageButton";
@@ -62,7 +62,7 @@ export default async function AdminCalendarPage({ params }: { params: Promise<{ 
       />
       <h2 className="display mb-3 mt-8 text-2xl">Partidos</h2>
       <MatchList
-        matches={tournament.matches}
+        matches={sortMatchesForCalendar(tournament.matches)}
         hrefFor={(matchId) => `/admin/torneos/${id}/partidos/${matchId}`}
         tournamentVenue={tournament.venue}
       />

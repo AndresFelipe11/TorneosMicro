@@ -10,6 +10,18 @@ export function isClosedMatch(status: MatchStatus | string) {
   return status === "PLAYED" || status === "WALKOVER";
 }
 
+/** Pendientes primero (por fecha), después jugados (por fecha). */
+export function sortMatchesForCalendar<
+  T extends { status: string; scheduledAt: Date | string },
+>(matches: T[]): T[] {
+  return [...matches].sort((a, b) => {
+    const aPending = a.status === "SCHEDULED" ? 0 : 1;
+    const bPending = b.status === "SCHEDULED" ? 0 : 1;
+    if (aPending !== bPending) return aPending - bPending;
+    return +new Date(a.scheduledAt) - +new Date(b.scheduledAt);
+  });
+}
+
 export function isCreditGoalsMatch(match: {
   venue?: string | null;
   homeTeam?: { name?: string | null } | null;

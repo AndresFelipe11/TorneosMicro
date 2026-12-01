@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTournament } from "@/lib/queries";
 import { tournamentFilter } from "@/lib/search";
+import { sortMatchesForCalendar } from "@/lib/tournament/match";
 import { TournamentTabs } from "@/components/TournamentTabs";
 import { MatchList } from "@/components/MatchList";
 import { TournamentFilterNote } from "@/components/TournamentFilterNote";
@@ -17,14 +18,16 @@ export default async function CalendarPage({
   const tournament = await getTournament(id);
   if (!tournament) notFound();
   const filter = tournamentFilter(tournament, q);
-  const matches = filter.found
-    ? tournament.matches.filter(
-        (match) =>
-          filter.teamIds.includes(match.homeTeamId) || filter.teamIds.includes(match.awayTeamId),
-      )
-    : filter.active
-      ? []
-      : tournament.matches;
+  const matches = sortMatchesForCalendar(
+    filter.found
+      ? tournament.matches.filter(
+          (match) =>
+            filter.teamIds.includes(match.homeTeamId) || filter.teamIds.includes(match.awayTeamId),
+        )
+      : filter.active
+        ? []
+        : tournament.matches,
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
